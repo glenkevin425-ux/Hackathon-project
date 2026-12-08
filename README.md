@@ -1,37 +1,45 @@
-# FloodWatch
+# FloodWatch Nairobi
 
-A responsive, light-mode flood early-warning prototype for the 2027 WFEO Hackathon — Challenge 4: Resilient Urban and Territorial Transport Systems (SDG 11).
+A responsive, frontend-only flood early-warning demonstration for the 2027 WFEO Hackathon — Challenge 4: Resilient Urban and Territorial Transport Systems (SDG 11).
 
 ## Run locally
 
-Open `index.html` in a modern browser. There is no build step or package installation.
+Open `index.html` in a modern browser. No build step, package installation or API key is required. The interface is responsive and includes a scenario simulator.
+
+## Nairobi case study data
+
+The dashboard combines official county context with synthetic operational data:
+
+- **Population:** 4,397,073 and **households:** 1,506,888, from the 2019 Kenya Population and Housing Census (KNBS).
+- **Sub-county population:** published 2019 KNBS totals for Dagoretti, Embakasi, Kamukunji, Kasarani, Kibra, Lang'ata, Makadara, Mathare, Njiru, Starehe and Westlands.
+- **County context:** Nairobi City County CIDP 2023–2027, including county area, river systems (Nairobi, Ngong and Kabuthi), rainfall seasons, runoff context and drainage / transport priorities.
+- **Illustrative monitoring areas:** Kibra, Mathare, Nairobi Central, Viwandani, Dandora and Ruai. These are scenario labels, not verified sensor installation sites or a certified flood-hotspot inventory.
+
+Sources:
+- Nairobi City County, *County Integrated Development Plan 2023–2027*: https://nairobiassembly.go.ke/ncca/wp-content/uploads/2023/04/NAIROBI-CITY-COUNTY-INTEGRATED-DEVELOPMENT-PLAN-FOR-2023-2027.pdf
+- Kenya National Bureau of Statistics, *2019 Kenya Population and Housing Census*: https://www.knbs.or.ke/reports/kenya-census-2019/
+- KNBS, *Volume I: Population by County and Sub-County*: https://www.knbs.or.ke/wp-content/uploads/2023/09/2019-Kenya-population-and-Housing-Census-Volume-1-Population-By-County-And-Sub-County.pdf
+
+The population baseline is the **2019 census**, not a current population estimate. County context is factual; sensor levels, alert events, household test records, node placement and the schematic routing sequence are simulated for demonstration. The schematic is not a surveyed map or validated river-flow model.
 
 ## Prototype features
 
-- Five connected zones ordered upstream to downstream: Hillview, Estate, Market, Riverside and Bridge Road.
-- Five simulated sensor nodes with editable Watch, Warning and Danger thresholds.
+- Nairobi county profile with census population by sub-county.
+- Schematic Nairobi monitoring corridor and area labels.
+- Six simulated water-level sensor nodes with editable Watch, Warning and Danger thresholds.
 - State evaluation: Normal, Watch, Warning and Danger.
 - Alert logging on upward state transitions and all-clear events.
-- Downstream alert targeting: Watch targets the sensor's zone; Warning includes the next downstream zone; Danger includes all downstream zones.
-- Synthetic household registry with English/Kiswahili language labels and priority-support flags.
-- Storm scenario simulator and responsive operations dashboard.
+- Illustrative downstream targeting: Watch targets the local area; Warning includes the next scenario area; Danger includes all subsequent scenario areas. This ordering is a software demonstration, not a verified hydrological network.
+- Synthetic household registry with English/Kiswahili labels and priority-support flags.
+- Heavy-rain scenario simulator and responsive operations dashboard.
 
 ## Important limitations
 
-This repository currently contains a **frontend-only simulation**. It does not connect to ESP32 hardware, a live sensor network, a backend database, a live map, or an SMS/WhatsApp gateway. Sensor readings and household records are synthetic. Alert delivery is simulated only. Shelter names and evacuation routes are not configured.
+This repository contains a **frontend-only simulation**. It does not connect to ESP32 hardware, live sensors, a backend database, a verified GIS flood map, or an SMS/WhatsApp gateway. No messages are transmitted. Household records are fictional and do not come from a county register. The prototype does not provide real-time flood status or emergency instructions. Shelter names and evacuation routes are intentionally not invented or configured.
 
-Do not use this demo for real emergency decisions. Before operational deployment, the system needs locally calibrated sensors and thresholds, verified evacuation destinations/routes, consent-based household data collection, privacy controls, false-alarm safeguards, backend monitoring and tested message delivery.
+Do not use this demo for real emergency decisions. Before operational deployment, the project needs locally validated hydrology and GIS data, surveyed sensor sites, calibrated thresholds, verified evacuation destinations/routes, consent-based household data collection, privacy controls, false-alarm safeguards, backend monitoring and tested message delivery.
 
-## Proposed next engineering steps
-
-1. Define the sensor-to-server ingestion contract and device authentication.
-2. Implement persistent storage for zones, sensors, readings, households, alerts and delivery receipts.
-3. Implement a rules service with sustained-reading / sensor-agreement safeguards for critical alerts.
-4. Integrate an SMS gateway and bilingual, accessible message templates.
-5. Add offline buffering, sensor-health monitoring, audit logs and deployment documentation.
-6. Validate the design with local hydrology, transport authorities and community stakeholders.
-
-## Architecture direction
+## Proposed engineering architecture
 
 ESP32 + waterproof water-level sensor + solar/battery power → GSM or LoRa uplink → ingestion API → readings store and escalation rules → SMS gateway → consented household contacts and operations dashboard.
 
